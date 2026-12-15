@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use kdsplines, please cite the accompanying paper."
+title: kdsplines
+abstract: Interpolating splines of arbitrary degree in knot-derivative representation.
+type: software
+authors:
+  - family-names: Hartmann
+    given-names: Philipp
+    affiliation: CITEC, Bielefeld University
+  - family-names: Störck
+    given-names: Felix
+    affiliation: CITEC, Bielefeld University
+license: BSD-3-Clause
+repository-code: https://github.com/Felix-St/kdsplines
+version: 0.1.0a1
+keywords:
+  - spline
+  - interpolation
+  - high degree
+  - numerical stability
+preferred-citation:
+  type: unpublished
+  title: "kdsplines: Stable Computation of Interpolating Splines in Knot-Derivative Representation"
+  authors:
+    - family-names: Hartmann
+      given-names: Philipp
+    - family-names: Störck
+      given-names: Felix
+    - family-names: Stranghöner
+      given-names: Jannick
+    - family-names: Hammer
+      given-names: Barbara
+    - family-names: Neumann
+      given-names: Klaus
+  notes: Manuscript in preparation
+  year: 2026
+  url: https://github.com/Felix-St/kdsplines

@@ -1,0 +1,8 @@
+results/
+figures/
+tables/
+data/
+report.txt
+commercial/problems_random.bin
+commercial/maple/problems_random.txt
+__pycache__/

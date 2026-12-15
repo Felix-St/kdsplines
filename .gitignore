@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+/cpp/libkdfast.so
+/build/
+/dist/
+*.egg-info/
+# C backend built in place (python setup.py build_ext --inplace)
+/kdsplines/_libkdfast*
+# local outputs of earlier versions of the experiment scripts
+/results/
+/figures/
+/experiments/

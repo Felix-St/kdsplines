@@ -1,0 +1,2 @@
+include cpp/kd_fast.c
+recursive-include tests *.py

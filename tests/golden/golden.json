@@ -1,0 +1,14 @@
+{
+ "recorded": "2026-12-14",
+ "note": "baseline before the cleanup, from commit 4df1425",
+ "fingerprint": {
+  "python": "3.14.0",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "flint": "0.9.0",
+  "system": "Windows",
+  "machine": "AMD64",
+  "c_backend": false
+ },
+ "errors": {}
+}

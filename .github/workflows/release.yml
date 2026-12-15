@@ -1,0 +1,122 @@
+# Builds the wheels (C backend included, no compiler needed on installation) and the source package of kdsplines,
+# tests each wheel on its platform, and publishes them
+#   to PyPI      when a version tag is pushed:  git tag v0.1.0a1 && git push origin v0.1.0a1
+#   to TestPyPI  when started by hand with "testpypi" ticked:  Actions -> release -> Run workflow
+# Started by hand without "testpypi", it only builds and tests (the wheels are kept as an artifact of the run).
+# Trusted publishing: no password or token. PyPI accepts the upload because it comes from this repository, this
+# file (release.yml) and the environment named below, as registered under "Publishing" on pypi.org / test.pypi.org.
+#
+# The C library does not use the Python C API (it is loaded with ctypes), so one wheel per platform, tagged
+# py3-none-<platform>, serves every Python version.  Platforms without a wheel install the source package: pip then
+# builds the C backend if a C compiler is found, and kdsplines otherwise works with backend="python".
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      testpypi:
+        description: "Publish to TestPyPI"
+        type: boolean
+        default: false
+
+jobs:
+  sdist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and check the source package
+        run: |
+          python -m pip install build twine
+          python -m build --sdist
+          twine check --strict dist/*
+      - name: Install the source package (builds the C backend) and run its tests
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m pip install "$(ls "$GITHUB_WORKSPACE"/dist/*.tar.gz)[test]"
+          tar -xzf "$GITHUB_WORKSPACE"/dist/*.tar.gz --wildcards '*/tests/*' --strip-components=1
+          python -c "import kdsplines; assert kdsplines.c_available()"
+          python -m pytest tests -q
+      - name: Check that the tag is v + the package version
+        if: github.ref_type == 'tag'
+        working-directory: ${{ runner.temp }}
+        run: |
+          version=$(python -c "import kdsplines; print(kdsplines.__version__)")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME does not match the version $version in kdsplines/__init__.py"; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-sdist
+          path: dist/
+
+  wheels:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: linux-x86_64, os: ubuntu-latest, archs: x86_64}
+          - {name: linux-aarch64, os: ubuntu-latest, archs: aarch64}     # emulated (QEMU): slow, but tested
+          - {name: windows, os: windows-latest, archs: AMD64 ARM64}      # ARM64 is cross-compiled and not tested
+          - {name: macos, os: macos-latest, archs: arm64 x86_64}         # x86_64 is tested under Rosetta
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        if: matrix.archs == 'aarch64'
+      - uses: pypa/cibuildwheel@v3.4.1
+        env:
+          CIBW_BUILD: "cp312-*"                # one build per platform: the wheel is py3-none-<platform>
+          CIBW_SKIP: "*-musllinux_*"
+          CIBW_ARCHS: ${{ matrix.archs }}
+          CIBW_ENVIRONMENT: KDSPLINES_REQUIRE_C=1
+          CIBW_ENVIRONMENT_MACOS: KDSPLINES_REQUIRE_C=1 MACOSX_DEPLOYMENT_TARGET=10.13
+          CIBW_TEST_EXTRAS: test
+          CIBW_TEST_SOURCES: tests
+          CIBW_TEST_COMMAND: python -c "import kdsplines; assert kdsplines.c_available()" && python -m pytest tests -q
+      - name: The wheels must be py3-none
+        shell: bash
+        run: |
+          ls wheelhouse
+          for w in wheelhouse/*.whl; do case "$w" in *-py3-none-*) ;; *) echo "unexpected tag: $w"; exit 1;; esac; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-wheels-${{ matrix.name }}
+          path: wheelhouse/*.whl
+
+  testpypi:
+    if: github.event_name == 'workflow_dispatch' && inputs.testpypi
+    needs: [sdist, wheels]
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      id-token: write                      # lets the job obtain the identity token that TestPyPI checks
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true              # a version already on TestPyPI is not an error on a repeated trial run
+
+  pypi:
+    if: github.ref_type == 'tag'
+    needs: [sdist, wheels]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write                      # lets the job obtain the identity token that PyPI checks
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

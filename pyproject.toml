@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kdsplines"
+dynamic = ["version"]
+description = "Interpolating splines of arbitrary degree in knot-derivative coordinates"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "LICENSE-LAPACK"]
+authors = [
+    {name = "Philipp Hartmann"},
+    {name = "Felix Störck"},
+]
+keywords = ["spline", "interpolation", "high degree", "Lidstone", "numerical analysis"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+# python-flint >= 0.9 converts its rationals with float(); it needs Python >= 3.10
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "python-flint>=0.9"]
+
+[project.optional-dependencies]
+test = ["pytest", "mpmath"]
+experiments = ["matplotlib", "pandas", "autorank", "pyulog"]
+
+[project.urls]
+Repository = "https://github.com/Felix-St/kdsplines"
+Issues = "https://github.com/Felix-St/kdsplines/issues"
+
+[tool.setuptools]
+packages = ["kdsplines"]
+
+[tool.setuptools.dynamic]
+version = {attr = "kdsplines.__version__"}
