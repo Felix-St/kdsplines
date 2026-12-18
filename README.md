@@ -242,19 +242,21 @@ BSD 3-Clause License, see [`LICENSE`](https://github.com/Felix-St/kdsplines/blob
 
 ## Citation
 
-If you use kdsplines, please cite the accompanying paper. It is in preparation; the entry will be completed once
-the preprint is online.
+If you use kdsplines, please cite the accompanying paper, available as a preprint on
+[arXiv](https://arxiv.org/abs/2612.27176).
 
 > Philipp Hartmann\*, Felix Störck\*, Jannick Stranghöner, Barbara Hammer, and Klaus Neumann.
 > *kdsplines: Stable Computation of Interpolating Splines in Knot-Derivative Representation.*
-> Manuscript in preparation, 2026. (\*Equal contribution)
+> arXiv:2612.27176, 2026. (\*Equal contribution)
 
 ```bibtex
 @misc{hartmann_2026_kdsplines,
-  author = {Hartmann, Philipp and St{\"o}rck, Felix and Strangh{\"o}ner, Jannick and Hammer, Barbara and Neumann, Klaus},
-  title  = {kdsplines: Stable Computation of Interpolating Splines in Knot-Derivative Representation},
-  note   = {Manuscript in preparation},
-  year   = {2026},
-  url    = {https://github.com/Felix-St/kdsplines}
+      title={kdsplines: Stable Computation of Interpolating Splines in Knot-Derivative Representation}, 
+      author={Philipp Hartmann and Felix Störck and Jannick Stranghöner and Barbara Hammer and Klaus Neumann},
+      year={2026},
+      eprint={2612.27176},
+      archivePrefix={arXiv},
+      primaryClass={cs.MS},
+      url={https://arxiv.org/abs/2612.27176}, 
 }
 ```

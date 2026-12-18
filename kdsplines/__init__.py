@@ -13,6 +13,6 @@ from .api import BACKENDS, METHODS, KDSpline, interpolate
 from .fast import c_available
 from .multidim import AdditiveSpline, interpolate_additive, interpolate_curve
 
-__version__ = "0.1.0a1"
+__version__ = "0.1.0a2"
 __all__ = ["interpolate", "KDSpline", "METHODS", "BACKENDS", "c_available", "interpolate_curve", "interpolate_additive",
            "AdditiveSpline"]

@@ -12,14 +12,14 @@ authors:
     affiliation: CITEC, Bielefeld University
 license: BSD-3-Clause
 repository-code: https://github.com/Felix-St/kdsplines
-version: 0.1.0a1
+version: 0.1.0a2
 keywords:
   - spline
   - interpolation
   - high degree
   - numerical stability
 preferred-citation:
-  type: unpublished
+  type: generic
   title: "kdsplines: Stable Computation of Interpolating Splines in Knot-Derivative Representation"
   authors:
     - family-names: Hartmann
@@ -32,6 +32,6 @@ preferred-citation:
       given-names: Barbara
     - family-names: Neumann
       given-names: Klaus
-  notes: Manuscript in preparation
+  notes: "arXiv:2612.27176"
   year: 2026
-  url: https://github.com/Felix-St/kdsplines
+  url: https://arxiv.org/abs/2612.27176
